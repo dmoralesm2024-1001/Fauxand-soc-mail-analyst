@@ -1,8 +1,8 @@
 # email-final
-Fauxand Security Platform – Email Threat Analyzer
-Introducción
+Fauxand Security Platform – README Oficial
+1. Introducción
 
-Fauxand Security Platform es una plataforma orientada al análisis de amenazas en correos electrónicos, diseñada para apoyar tareas SOC (Security Operations Center) mediante detección de phishing, malware, análisis de encabezados y validaciones de autenticación de correo.
+Fauxand Security Platform es una plataforma orientada al análisis de amenazas en correos electrónicos, diseñada para apoyar tareas SOC (Security Operations Center) mediante detección de phishing, malware y validaciones de autenticación de correo.
 
 La plataforma permite:
 
@@ -11,37 +11,51 @@ Detectar amenazas como phishing y malware.
 Revisar autenticación SPF, DKIM y DMARC.
 Identificar URLs peligrosas.
 Analizar adjuntos maliciosos.
-Visualizar estadísticas y métricas de amenazas.
+Visualizar estadísticas y métricas SOC.
+Gestionar historial de análisis.
+Monitorear amenazas desde un dashboard visual.
 
-Repositorio oficial:
+Repositorio oficial del proyecto:
 
-Repositorio GitHub - FAUXAND-SOC-MAIL-ANALYST
+FAUXAND-SOC-MAIL-ANALYST – GitHub
 
-Características principales
-Análisis de correos sospechosos
+2. Características principales
+Funcionalidades incluidas
+Análisis de correos electrónicos sospechosos
 Detección de phishing
-Identificación de malware en adjuntos
+Identificación de malware
 Validación SPF, DKIM y DMARC
-Dashboard visual de amenazas
+Dashboard SOC interactivo
 Historial de análisis
-Geolocalización de IPs sospechosas
-Clasificación automática de amenazas
 Gestión de usuarios
-Estadísticas y métricas SOC
-Tecnologías utilizadas
+Visualización geográfica de amenazas
+Clasificación automática de correos
+Estadísticas de amenazas
+3. Tecnologías utilizadas
 Backend
+
+La plataforma utiliza:
+
 Python
 FastAPI
 SQLAlchemy
 Uvicorn
 Frontend
+
+La interfaz incluye:
+
 HTML
 CSS
 JavaScript
+Dashboard interactivo
 Base de datos
-SQLite / SQL compatible
-Estructura general del proyecto
-email-final/
+
+Compatible con:
+
+SQLite
+Motores SQL compatibles
+4. Estructura general del proyecto
+FAUXAND-SOC-MAIL-ANALYST/
 │
 ├── app/
 │   ├── main.py
@@ -55,86 +69,113 @@ email-final/
 ├── requirements.txt
 ├── README.md
 └── venv/
-
-Requisitos del sistema
+5. Requisitos del sistema
 Linux (Recomendado)
-Debian / Ubuntu / Kali Linux
-Python 3.10+
+
+Distribuciones compatibles:
+
+Debian
+Ubuntu
+Kali Linux
+
+Requisitos:
+
+Python 3.10 o superior
 pip
-virtualenv o venv
+venv o virtualenv
 Windows
-Windows 10 o superior
-Python 3.10+
+
+Compatible con:
+
+Windows 10
+Windows 11
+
+Requisitos:
+
+Python 3.10 o superior
 PowerShell o CMD
 WSL recomendado para mejor compatibilidad
-Instalación del proyecto
-1. Clonar repositorio
-   git clone https://github.com/dmoralesm2024-1001/FAUXAND-SOC-MAIL-ANALYST.git
-2. Entrar a la carpeta del proyecto
-   Entrar a la carpeta del proyecto
-
-Crear entorno virtual
+6. Instalación del proyecto
+Paso 1 – Clonar repositorio
+git clone https://github.com/dmoralesm2024-1001/FAUXAND-SOC-MAIL-ANALYST.git
+Paso 2 – Ingresar al proyecto
+cd FAUXAND-SOC-MAIL-ANALYST
+7. Crear entorno virtual
 Linux
+
+Crear entorno:
+
 python3 -m venv venv
 
 Activar entorno:
-source venv/bin/activate
 
+source venv/bin/activate
 Windows
+
+Crear entorno:
+
 python -m venv venv
 
 Activar entorno:
 
 venv\Scripts\activate
-Instalar dependencias
+8. Instalar dependencias
+
+Con el entorno virtual activado:
+
 pip install -r requirements.txt
-Dependencias principales
+9. Dependencias principales
 fastapi==0.115.0
 uvicorn[standard]==0.32.0
 python-multipart==0.0.12
 sqlalchemy[asyncio]
-Explicación de dependencias
+10. Explicación de dependencias
 FastAPI
 
 Framework principal del backend.
 
-Utilizado para:
+Funciones:
 
 APIs REST
-Rutas
+Manejo de rutas
 Procesamiento HTTP
-Manejo del backend
+Backend principal
 Uvicorn
 
 Servidor ASGI encargado de ejecutar FastAPI.
 
+Funciones:
+
+Ejecutar aplicación
+Gestionar solicitudes
+Servir la API
 python-multipart
 
 Permite manejar subida de archivos.
 
-Utilizado para:
+Se utiliza para:
 
 Correos .eml
 Correos .msg
-Adjuntos
+Adjuntos sospechosos
 SQLAlchemy
 
-ORM para manejo de base de datos.
+ORM utilizado para base de datos.
 
 Funciones:
 
 CRUD
 Consultas SQL
-Modelos
-Persistencia de datos
-Ejecutar el proyecto
-Iniciar servidor
+Modelado de tablas
+Persistencia de información
+11. Ejecutar el proyecto
+Iniciar servidor FastAPI
 uvicorn app.main:app --reload
-Explicación del comando
+12. Explicación del comando de ejecución
 uvicorn app.main:app --reload
 uvicorn
 
-Ejecuta el servidor.
+Ejecuta el servidor ASGI.
 
 app.main:app
 
@@ -142,48 +183,79 @@ Indica:
 
 app → carpeta principal
 main → archivo principal
-app → instancia FastAPI
+app → instancia de FastAPI
 --reload
 
-Recarga automáticamente el servidor durante desarrollo.
+Recarga automáticamente el servidor cuando detecta cambios.
 
-Acceso a la aplicación
+Muy útil durante desarrollo.
 
-Una vez iniciado el servidor:
+13. Acceso a la aplicación
+
+Después de iniciar el servidor:
 
 http://127.0.0.1:8000
 
 o:
 
 http://localhost:8000
-Documentación automática FastAPI
+14. Documentación automática FastAPI
 Swagger UI
+
+Disponible en:
+
 http://127.0.0.1:8000/docs
+
+Permite:
+
+Probar endpoints
+Revisar respuestas
+Consultar APIs
+Validar peticiones
 ReDoc
+
+Disponible en:
+
 http://127.0.0.1:8000/redoc
-Funcionalidades principales
+
+Versión alternativa de documentación automática.
+
+15. Flujo general del sistema
+Paso 1 – Subida del correo
+
+El usuario carga archivos:
+
+.eml
+.msg
+Paso 2 – Procesamiento
+
+El sistema:
+
+Extrae encabezados
+Analiza remitentes
+Evalúa SPF, DKIM y DMARC
+Detecta URLs sospechosas
+Analiza adjuntos
+Revisa IPs
+Paso 3 – Clasificación
+
+El correo es clasificado como:
+
+Limpio
+Sospechoso
+Malicioso
+Paso 4 – Visualización
+
+Los resultados se muestran en:
+
 Dashboard
-
-Panel visual que muestra:
-
-Total de análisis
-Amenazas detectadas
-Distribución de malware y phishing
-Estadísticas SOC
-Mapa geográfico de amenazas
-Análisis de correos
-
-Permite analizar:
-
-Archivos .eml
-Archivos .msg
-Encabezados de correo
-URLs sospechosas
-Adjuntos maliciosos
-Validaciones de seguridad
+Historial
+Estadísticas
+Mapa geográfico
+16. Validaciones de seguridad
 SPF
 
-Verifica si el servidor remitente está autorizado.
+Verifica si el servidor remitente está autorizado para enviar correos desde el dominio.
 
 Resultados posibles
 PASS
@@ -199,18 +271,18 @@ FAIL
 NONE
 DMARC
 
-Evalúa alineación entre SPF, DKIM y dominio.
+Evalúa alineación entre SPF, DKIM y dominio remitente.
 
 Resultados posibles
 PASS
 FAIL
 NONE
-Tipos de amenazas detectadas
+17. Tipos de amenazas detectadas
 Phishing
 
 Correos diseñados para robo de información.
 
-Características:
+Características comunes:
 
 URLs falsas
 Formularios fraudulentos
@@ -230,53 +302,40 @@ BEC (Business Email Compromise)
 
 Ataques dirigidos a empresas mediante suplantación.
 
+Objetivos frecuentes:
+
+Transferencias bancarias
+Robo de información
+Fraude corporativo
 Facturas falsas
 
-Correos fraudulentos relacionados con pagos o transferencias.
+Correos fraudulentos relacionados con pagos.
 
-Flujo de funcionamiento
-1. Subida del correo
+Ejemplos:
 
-El usuario carga:
+Cobros inexistentes
+Facturas alteradas
+Confirmaciones falsas
+18. Dashboard principal
 
-.eml
-.msg
-2. Procesamiento
+El dashboard permite visualizar:
 
-El sistema:
+Total de análisis
+Amenazas detectadas
+Distribución de phishing y malware
+Estadísticas SOC
+Actividad reciente
+Ubicación geográfica de amenazas
+19. Historial
 
-Extrae encabezados
-Analiza IPs
-Revisa URLs
-Evalúa autenticación
-Detecta amenazas
-3. Clasificación
+El sistema almacena:
 
-El correo es clasificado como:
-
-Limpio
-Sospechoso
-Malicioso
-4. Visualización
-
-Los resultados aparecen en:
-
-Dashboard
-Historial
-Estadísticas
-Mapas
-Historial
-
-Permite consultar análisis anteriores.
-
-Incluye:
-
-Fecha
+Fecha del análisis
 Tipo de amenaza
-Severidad
 Resultado
-Estado
-Gestión de usuarios
+Severidad
+Estado del correo
+20. Gestión de usuarios
 
 La plataforma permite:
 
@@ -284,22 +343,23 @@ Crear usuarios
 Asignar roles
 Administrar permisos
 Gestionar accesos
-Compatibilidad
-Sistemas compatibles
+21. Compatibilidad
+Sistemas soportados
 Linux
 Windows
 WSL
 Entornos virtuales Python
-Buenas prácticas
-Utilizar entorno virtual
-Mantener dependencias actualizadas
-Validar archivos antes de procesarlos
-No ejecutar adjuntos sospechosos
-Implementar HTTPS en producción
-Restringir permisos administrativos
-Futuras mejoras
+22. Buenas prácticas
+Recomendaciones
+Utilizar entorno virtual.
+Mantener dependencias actualizadas.
+No ejecutar adjuntos sospechosos.
+Validar archivos antes de procesarlos.
+Implementar HTTPS en producción.
+Restringir accesos administrativos.
+23. Posibles mejoras futuras
 
-Posibles integraciones futuras:
+La plataforma puede integrar:
 
 Inteligencia artificial
 SIEM
@@ -308,7 +368,7 @@ Machine Learning
 Reputación de IPs
 Antivirus externos
 Alertas automáticas SOC
-Objetivo del proyecto
+24. Objetivo del proyecto
 
 Fauxand Security Platform busca centralizar el análisis de amenazas en correos electrónicos mediante herramientas visuales y automatización de análisis de seguridad.
 
@@ -318,16 +378,12 @@ Ciberseguridad
 SOC
 Detección temprana de amenazas
 Monitoreo de campañas maliciosas
-Análisis automatizado de correos
-Autor
+Automatización de análisis
+25. Autor
 
 Desarrollado por:
 
 dmoralesm2024-1001
-
-Repositorio oficial:
-
-GitHub - FAUXAND-SOC-MAIL-ANALYST
 
 _________________________________________________________________________________________________________________________________
 
