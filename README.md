@@ -1,8 +1,5 @@
 # email-final
-bash
-cat /mnt/user-data/outputs/README.md
 
-Salida
 # Fauxand — Plataforma de Análisis de Correo Sospechoso
 
 ![Estado](https://img.shields.io/badge/estado-producción-brightgreen)
